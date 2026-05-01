@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered Medical Report Summarization with BART and Biomedical NER — extract clinical insights instantly." />
+  <title>MedSummarize AI — Medical Report Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+</div>
+
+<!-- Heartbeat Line -->
+<div class="heartbeat-line"></div>
+
+<!-- ═══ Navigation ═══ -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-brand">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect x="2" y="10" width="24" height="8" rx="2" fill="url(#g1)"/>
+      <rect x="10" y="2" width="8" height="24" rx="2" fill="url(#g1)"/>
+      <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#4361ee"/>
+      </linearGradient></defs>
+    </svg>
+    MedSummarize AI
+  </a>
+</nav>
+
+<!-- ═══ Hero ═══ -->
+<header class="hero" id="hero">
+  <h1>Medical Report<br/><span class="gradient-text">Intelligence</span></h1>
+  <p>Instantly analyze clinical notes and medical reports. Get clear summaries and automatic extraction of key medical insights to save time and improve care.</p>
+</header>
+
+<!-- ═══ Demo Section ═══ -->
+<section class="section" id="demo">
+  <div class="section-header">
+    <h2>Analyze a Report</h2>
+    <p>Paste a medical report or choose a sample to extract insights</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="tab-content active" id="tab-pipeline">
+    <div class="input-group">
+      <label>Select a sample, paste your medical text, or upload a document</label>
+      <div class="sample-chips" id="sample-chips-pipeline"></div>
+      
+      <!-- File Upload Section -->
+      <div class="upload-section" style="margin-bottom: 1rem; padding: 1rem; border: 1px dashed var(--border-color); border-radius: 8px; text-align: center; background: rgba(255, 255, 255, 0.05);">
+        <input type="file" id="file-upload" accept=".pdf,.docx,.txt" style="display: none;" onchange="handleFileUpload(event)">
+        <button class="btn btn-secondary" onclick="document.getElementById('file-upload').click()" style="margin-bottom: 0.5rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:0.5rem; vertical-align:middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Upload PDF / DOCX / TXT
+        </button>
+        <div id="file-upload-name" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+      </div>
+
+      <textarea class="text-input" id="pipeline-input" placeholder="Paste a medical report, discharge summary, or clinical note here..."></textarea>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btn-run-pipeline" onclick="runPipeline()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="4,2 14,8 4,14"/></svg>
+        Analyze Report
+      </button>
+      <button class="btn btn-secondary" onclick="clearResults('pipeline')">Clear</button>
+    </div>
+    <div id="pipeline-results"></div>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+  <p>Medical Report Intelligence &nbsp;·&nbsp; AI-Powered Insights</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

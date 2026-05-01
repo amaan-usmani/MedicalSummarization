@@ -1,0 +1,14 @@
+torch
+transformers
+datasets
+nltk
+rouge-score
+pandas
+tqdm
+PyMuPDF
+python-docx
+Flask
+Flask-Cors
+streamlit
+plotly
+matplotlib
